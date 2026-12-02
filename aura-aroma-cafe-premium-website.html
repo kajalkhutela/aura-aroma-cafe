@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#170d08">
+    <meta name="description" content="Good Coffee. Good Food. Good Mood. Great Moments. Discover Aura & Aroma Cafe in Dudhola, Palwal.">
+    <title>Aura & Aroma Cafe | Feel the Aura, Savor the Aroma</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #170d08;
+            --bg-soft: #21130d;
+            --cream: #f5eadc;
+            --muted: #b8a99a;
+            --gold: #d7ad55;
+            --caramel: #c27b45;
+            --line: rgba(245, 234, 220, .12);
+            --glass: rgba(255, 255, 255, .055);
+            --serif: "Playfair Display", Georgia, serif;
+            --sans: "DM Sans", Arial, sans-serif;
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+        body {
+            margin: 0;
+            color: var(--cream);
+            background: radial-gradient(ellipse at 75% 4%, rgba(161, 91, 44, .13), transparent 34%), var(--bg);
+            font: 16px/1.65 var(--sans);
+            overflow-x: hidden;
+        }
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background: radial-gradient(500px circle at var(--pointer-x, 50%) var(--pointer-y, 30%), rgba(214, 173, 85, .045), transparent 70%);
+        }
+        img { display: block; width: 100%; }
+        [hidden] { display: none !important; }
+        a { color: inherit; text-decoration: none; }
+        button, input, textarea { font: inherit; }
+        button { color: inherit; }
+        button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible {
+            outline: 2px solid var(--gold); outline-offset: 4px;
+        }
+        ::selection { background: var(--gold); color: var(--bg); }
+        .serif { font-family: var(--serif); }
+        .gold { color: var(--gold); }
+        .muted { color: var(--muted); }
+        .wrap { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+        .section { padding: 112px 0; position: relative; }
+        .section-kicker { color: var(--gold); text-transform: uppercase; letter-spacing: .24em; font-size: .72rem; font-weight: 700; }
+        .section-title { font: 500 clamp(2.2rem, 5vw, 4.1rem)/1.12 var(--serif); margin: 14px 0 20px; letter-spacing: -.035em; }
+        .section-intro { max-width: 640px; color: var(--muted); font-size: 1.05rem; }
+        .glass { background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+        .gold-button, .outline-button {
+            display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+            min-height: 52px; border-radius: 999px; padding: 0 25px; border: 0;
+            font-weight: 700; transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+            cursor: pointer;
+        }
+        .gold-button { background: linear-gradient(130deg, #efd27c, #c08b36 72%, #a66c26); color: #201108; box-shadow: 0 8px 30px rgba(205, 158, 66, .15); }
+        .gold-button:hover { transform: translateY(-3px); box-shadow: 0 13px 35px rgba(205, 158, 66, .26); }
+        .outline-button { border: 1px solid rgba(245,234,220,.25); background: rgba(255,255,255,.025); }
+        .outline-button:hover { border-color: var(--gold); background: rgba(215,173,85,.08); transform: translateY(-2px); }
+        .nav {
+            position: fixed; z-index: 20; top: 0; left: 0; right: 0; padding: 18px 0;
+            transition: padding .25s ease, background .25s ease, border-color .25s ease;
+            border-bottom: 1px solid transparent;
+        }
+        .nav.scrolled { padding: 10px 0; background: rgba(23,13,8,.88); border-color: var(--line); backdrop-filter: blur(18px); }
+        .nav-inner { width: min(1320px, calc(100% - 48px)); margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+        .brand { display: inline-flex; align-items: center; gap: 11px; flex-shrink: 0; }
+        .brand-mark { width: 39px; height: 39px; display: grid; place-items: center; border: 1px solid rgba(215,173,85,.55); border-radius: 50%; color: var(--gold); font: italic 1.35rem var(--serif); box-shadow: 0 0 24px rgba(215,173,85,.12); }
+        .brand-name { font: 600 1rem/1.1 var(--serif); letter-spacing: .015em; }
+        .brand-sub { display: block; color: var(--muted); font: 600 .58rem/1.5 var(--sans); text-transform: uppercase; letter-spacing: .22em; }
+        .nav-links { display: flex; align-items: center; gap: clamp(14px, 2vw, 29px); }
+        .nav-links a:not(.gold-button) { color: #dfd1c2; font-size: .78rem; position: relative; }
+        .nav-links a:not(.gold-button)::after { content: ""; height: 1px; background: var(--gold); position: absolute; bottom: -7px; left: 0; width: 100%; transform: scaleX(0); transform-origin: left; transition: transform .25s; }
+        .nav-links a:hover::after { transform: scaleX(1); }
+        .nav-links .gold-button { min-height: 42px; padding-inline: 20px; font-size: .8rem; }
+        .menu-toggle { display: none; width: 44px; height: 44px; border: 1px solid var(--line); background: var(--glass); border-radius: 50%; cursor: pointer; }
+        .menu-toggle span, .menu-toggle::before, .menu-toggle::after { display: block; width: 18px; height: 1px; background: var(--cream); margin: 5px auto; content: ""; transition: transform .2s; }
+        .mobile-links { display: none; }
+        .hero {
+            min-height: 780px; height: min(940px, 100svh); min-height: min(780px, 100svh);
+            display: grid; align-items: center; position: relative; isolation: isolate; overflow: hidden;
+            background: radial-gradient(ellipse at 50% 40%, #4b3021 0%, #2b1a11 38%, #170d08 78%);
+        }
+        .hero::before, .hero::after { content: ""; position: absolute; pointer-events: none; border-radius: 50%; filter: blur(2px); z-index: -1; }
+        .hero::before { width: 670px; height: 670px; background: radial-gradient(circle, rgba(215,173,85,.14), transparent 68%); top: 12%; left: 50%; transform: translateX(-50%); }
+        .hero::after { width: 500px; height: 500px; background: radial-gradient(circle, rgba(193,109,55,.11), transparent 70%); right: -200px; bottom: -190px; }
+        .hero-copy { text-align: center; position: relative; z-index: 2; padding: 120px 24px 185px; max-width: 900px; margin: auto; }
+        .hero-copy .section-kicker { letter-spacing: .32em; }
+        .hero h1 { font: 500 clamp(3.2rem, 8.3vw, 7.1rem)/.99 var(--serif); letter-spacing: -.055em; margin: 22px 0 23px; }
+        .hero h1 em { color: #d5985b; font-weight: 500; }
+        .hero-copy > p:not(.section-kicker) { max-width: 600px; margin: auto; color: #d0c0af; font-size: clamp(1rem, 2vw, 1.18rem); }
+        .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 13px; margin-top: 32px; }
+        .hero-stamp { display: flex; justify-content: center; gap: 9px; align-items: center; margin-top: 31px; color: rgba(245,234,220,.65); font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; }
+        .hero-stamp::before, .hero-stamp::after { content: ""; width: 28px; height: 1px; background: rgba(215,173,85,.6); }
+        .hero-coffee { position: absolute; z-index: 1; width: clamp(230px, 34vw, 400px); left: 50%; bottom: -37px; transform: translateX(-50%); filter: drop-shadow(0 26px 34px rgba(0,0,0,.62)); }
+        .hero-coffee img { height: 310px; object-fit: cover; object-position: center 57%; border-radius: 47% 47% 22% 22%; mask-image: linear-gradient(to bottom, #000 45%, transparent 100%); }
+        .bean { position: absolute; z-index: 1; width: 19px; height: 29px; border-radius: 50%; background: linear-gradient(110deg,#3b2114,#9a5c2d 48%,#26140d); box-shadow: inset 3px 0 4px #d49b58, 0 12px 25px #100905; transform: rotate(32deg); animation: bean-float 6s ease-in-out infinite; }
+        .bean::after { content: ""; position: absolute; width: 2px; height: 20px; background: #d29b59; left: 50%; top: 4px; border-radius: 50%; }
+        .bean-one { top: 29%; left: 15%; }.bean-two { top: 38%; right: 16%; animation-delay: -2s; transform: scale(.8) rotate(-23deg); }.bean-three { top: 65%; left: 27%; animation-delay: -4s; transform: scale(.65) rotate(60deg); }
+        .hero-food { position: absolute; z-index: 1; width: clamp(68px, 10vw, 128px); aspect-ratio: 1; object-fit: cover; border: 1px solid rgba(215,173,85,.55); border-radius: 50%; box-shadow: 0 16px 38px rgba(0,0,0,.4); animation: bean-float 7s ease-in-out infinite; }
+        .hero-food.burger { right: 12%; top: 29%; }.hero-food.pizza { left: 10%; top: 39%; animation-delay: -3s; }
+        .scroll-cue { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 3; color: var(--muted); font-size: .65rem; letter-spacing: .2em; text-transform: uppercase; text-align: center; }
+        .scroll-cue span { display: block; height: 32px; width: 1px; background: linear-gradient(var(--gold),transparent); margin: 7px auto 0; animation: cue 1.6s ease-in-out infinite; }
+        @keyframes bean-float { 0%,100% { translate: 0 0; rotate: 0deg; } 50% { translate: 0 -18px; rotate: 7deg; } }
+        @keyframes cue { 0%,100% { opacity: .35; scale: 1 .75; transform-origin: top; } 50% { opacity: 1; scale: 1 1; } }
+        .about-grid { display: grid; grid-template-columns: 1.03fr .97fr; gap: clamp(40px, 8vw, 100px); align-items: center; }
+        .about-image { position: relative; padding: 12px; border-radius: 24px; }
+        .about-image img { height: 570px; object-fit: cover; border-radius: 17px; }
+        .image-note { position: absolute; right: -20px; bottom: 34px; padding: 17px 20px; border-radius: 14px; background: rgba(26,15,9,.83); border: 1px solid rgba(215,173,85,.3); backdrop-filter: blur(12px); }
+        .image-note strong { display: block; color: var(--gold); font: 500 1.3rem var(--serif); }
+        .image-note span { font-size: .72rem; color: var(--muted); }
+        .about-copy p { color: var(--muted); }
+        .about-hours { display: inline-flex; align-items: center; gap: 18px; margin-top: 20px; padding: 17px 22px; border-radius: 14px; }
+        .about-hours strong { font: 500 1.3rem var(--serif); color: var(--gold); }
+        .about-hours span { display: block; color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; }
+        .menu-section { background: linear-gradient(180deg,rgba(0,0,0,.16),rgba(46,27,17,.3),rgba(0,0,0,.08)); }
+        .section-heading { text-align: center; max-width: 720px; margin: 0 auto 44px; }
+        .section-heading .section-intro { margin: auto; }
+        .filter-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin: 28px 0 24px; }
+        .filter-button { border: 1px solid var(--line); background: rgba(255,255,255,.025); color: var(--muted); padding: 10px 16px; border-radius: 99px; cursor: pointer; transition: .2s ease; font-size: .78rem; }
+        .filter-button:hover, .filter-button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); background: rgba(215,173,85,.08); }
+        .search-wrap { max-width: 420px; margin: 0 auto 35px; position: relative; }
+        .search-wrap input { width: 100%; border: 1px solid var(--line); border-radius: 99px; padding: 14px 20px 14px 46px; color: var(--cream); background: rgba(255,255,255,.035); }
+        .search-wrap::before { content: "⌕"; position: absolute; left: 19px; top: 7px; color: var(--gold); font-size: 1.5rem; pointer-events: none; }
+        .menu-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
+        .menu-card { overflow: hidden; border-radius: 19px; transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease; transform-style: preserve-3d; }
+        .menu-card:hover { border-color: rgba(215,173,85,.35); box-shadow: 0 18px 50px rgba(0,0,0,.18); }
+        .menu-photo { height: 232px; overflow: hidden; position: relative; }
+        .menu-photo img { height: 100%; object-fit: cover; transition: transform .65s cubic-bezier(.2,.7,.2,1); }
+        .menu-card:hover .menu-photo img { transform: scale(1.07); }
+        .menu-card-content { padding: 19px 20px 21px; }
+        .menu-card-top { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+        .menu-card h3 { font: 500 1.35rem/1.25 var(--serif); margin: 0; }
+        .menu-category { color: var(--gold); text-transform: uppercase; letter-spacing: .14em; font-size: .61rem; }
+        .menu-card p { color: var(--muted); font-size: .8rem; margin: 11px 0 17px; }
+        .menu-card-bottom { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 13px; }
+        .price-placeholder { color: var(--gold); font-weight: 700; font-size: .85rem; }
+        .favorite-button { background: transparent; border: 1px solid var(--line); border-radius: 50%; width: 38px; height: 38px; cursor: pointer; font-size: 1.2rem; transition: .2s ease; }
+        .favorite-button:hover, .favorite-button[aria-pressed="true"] { color: #ff8e88; border-color: #ff8e88; }
+        .empty-results { grid-column: 1/-1; text-align: center; color: var(--muted); padding: 35px; }
+        .royal-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+        .royal-copy .section-title { margin-top: 12px; }
+        .royal-card-shell { perspective: 1000px; }
+        .royal-card { aspect-ratio: 1.61; border-radius: 23px; padding: 30px; color: #261607; position: relative; overflow: hidden; transform-style: preserve-3d; transition: transform .2s ease; background: radial-gradient(circle at 82% 18%,rgba(255,244,190,.65),transparent 20%), linear-gradient(135deg,#f3d982,#ba8523 45%,#765018); box-shadow: 0 25px 70px rgba(212,175,55,.19), inset 0 1px rgba(255,255,255,.55); }
+        .royal-card::before { content: "A"; position: absolute; right: -8px; bottom: -108px; font: italic 23rem/.9 var(--serif); color: rgba(58,36,12,.1); }
+        .royal-card-top, .royal-card-bottom { display: flex; align-items: start; justify-content: space-between; position: relative; z-index: 1; }
+        .royal-card-title { font: italic 600 1.7rem var(--serif); }
+        .royal-card-brand { text-transform: uppercase; font-size: .6rem; letter-spacing: .16em; text-align: right; }
+        .royal-card-mark { font: 500 1.3rem var(--serif); letter-spacing: .08em; margin-top: 46px; position: relative; z-index: 1; }
+        .royal-card-bottom { align-items: end; margin-top: 38px; font-size: .68rem; text-transform: uppercase; letter-spacing: .12em; }
+        .royal-card-bottom strong { display: block; font-size: .85rem; letter-spacing: 0; }
+        .royal-benefit { display: flex; gap: 14px; align-items: start; margin: 23px 0; }
+        .benefit-mark { width: 35px; height: 35px; border-radius: 50%; color: var(--gold); background: rgba(215,173,85,.1); display: grid; place-items: center; flex-shrink: 0; }
+        .royal-benefit p { color: var(--muted); margin: 4px 0 0; font-size: .88rem; }
+        .offers-section { background: linear-gradient(130deg,rgba(49,29,18,.65),rgba(23,13,8,.5)); }
+        .offer-layout { display: grid; grid-template-columns: 1.12fr .88fr; gap: 32px; }
+        .offer-feature { border-radius: 24px; overflow: hidden; position: relative; min-height: 440px; isolation: isolate; }
+        .offer-feature > img { position: absolute; inset: 0; z-index: -2; height: 100%; object-fit: cover; }
+        .offer-feature::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg,rgba(9,5,3,.94),rgba(9,5,3,.12) 83%); }
+        .offer-copy { position: absolute; inset: auto 30px 28px; }
+        .offer-badge { display: inline-flex; padding: 7px 12px; border-radius: 30px; background: var(--gold); color: #251507; font-weight: 700; font-size: .66rem; letter-spacing: .12em; }
+        .offer-copy h3 { font: 500 clamp(1.8rem,4vw,2.7rem)/1.1 var(--serif); margin: 13px 0 6px; }
+        .offer-copy p { color: rgba(245,234,220,.78); margin: 0 0 16px; }
+        .offer-prices { display: flex; align-items: center; gap: 13px; margin-bottom: 14px; }
+        .offer-prices strong { font-size: 2.2rem; color: var(--gold); }
+        .offer-prices del { color: #cbbba9; }
+        .offer-terms { color: rgba(245,234,220,.68); font-size: .74rem; margin: 0 0 16px; }
+        .offer-side { padding: 32px; border-radius: 24px; display: flex; flex-direction: column; justify-content: center; }
+        .offer-side h3 { font: 500 1.7rem var(--serif); margin: 0 0 8px; }
+        .offer-side p { color: var(--muted); font-size: .9rem; }
+        .offer-side .outline-button { margin-top: 12px; align-self: start; }
+        .manage-offer { margin-top: 25px; border-top: 1px solid var(--line); padding-top: 17px; }
+        .manage-offer summary { color: var(--gold); cursor: pointer; font-size: .8rem; }
+        .offer-form { display: grid; gap: 11px; margin-top: 17px; }
+        .offer-form label { display: grid; gap: 5px; color: var(--muted); font-size: .72rem; }
+        .offer-form input, .offer-form textarea { width: 100%; color: var(--cream); border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px; background: rgba(0,0,0,.24); }
+        .offer-form textarea { min-height: 65px; resize: vertical; }
+        .offer-form .gold-button { min-height: 42px; }
+        .editor-note { color: var(--muted); font-size: .69rem; }
+        .backend-status { border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px; margin: 12px 0; color: var(--muted); font-size: .78rem; }
+        .backend-status[data-state="connected"] { color: #b6e4b7; border-color: rgba(99,190,115,.35); }
+        .backend-status[data-state="error"] { color: #ffc0a6; border-color: rgba(255,132,90,.35); }
+        .admin-workspace[hidden], .admin-login[hidden], .connect-links [hidden] { display: none; }
+        .admin-form { display: grid; gap: 12px; margin: 16px 0; }
+        .admin-form label { display: grid; gap: 5px; color: var(--muted); font-size: .72rem; }
+        .admin-form input, .admin-form textarea, .admin-form select { width: 100%; color: var(--cream); border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px; background: #21150f; }
+        .admin-form select option { background: #21150f; }
+        .admin-form textarea { min-height: 65px; resize: vertical; }
+        .admin-list { display: grid; gap: 9px; margin: 13px 0; }
+        .admin-list details { border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px; }
+        .admin-list summary { cursor: pointer; color: var(--cream); }
+        .admin-inbox-item { border-top: 1px solid var(--line); padding: 12px 0; }
+        .admin-inbox-item p { color: var(--muted); font-size: .78rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+        .admin-subheading { font: 500 1.25rem var(--serif); margin: 26px 0 8px; }
+        .admin-inline-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+        .small-button { border: 1px solid var(--line); border-radius: 99px; padding: 8px 13px; background: rgba(255,255,255,.04); cursor: pointer; font-size: .75rem; }
+        .small-button:hover { border-color: var(--gold); color: var(--gold); }
+        .gallery-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 28px 0; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(4,1fr); grid-auto-rows: 205px; gap: 14px; }
+        .gallery-item { border: 0; padding: 0; border-radius: 15px; overflow: hidden; position: relative; background: var(--bg-soft); cursor: zoom-in; }
+        .gallery-item:nth-child(1), .gallery-item:nth-child(6) { grid-row: span 2; }
+        .gallery-item:nth-child(3) { grid-column: span 2; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+        .gallery-item:hover img { transform: scale(1.07); }
+        .gallery-label { position: absolute; bottom: 0; left: 0; right: 0; padding: 30px 14px 12px; text-align: left; color: white; font: 500 1.03rem var(--serif); background: linear-gradient(transparent,rgba(0,0,0,.72)); }
+        .lightbox[hidden] { display: none; }
+        .lightbox { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px; background: rgba(7,4,2,.94); }
+        .lightbox img { max-width: min(100%,1100px); max-height: 83vh; object-fit: contain; border-radius: 13px; }
+        .lightbox-close { position: absolute; top: 18px; right: 23px; width: 44px; height: 44px; border: 1px solid var(--line); background: rgba(255,255,255,.08); border-radius: 50%; cursor: pointer; font-size: 1.4rem; }
+        .lightbox-caption { color: var(--cream); text-align: center; margin: 12px 0 0; }
+        .visit-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 35px; align-items: stretch; }
+        .visit-card { padding: 34px; border-radius: 22px; }
+        .visit-detail { margin: 26px 0; }
+        .visit-detail span { display: block; color: var(--gold); font-size: .69rem; font-weight: 700; text-transform: uppercase; letter-spacing: .16em; margin-bottom: 5px; }
+        .visit-detail p { margin: 0; font-size: 1.1rem; }
+        .map-frame { min-height: 430px; overflow: hidden; border-radius: 22px; border: 1px solid var(--line); background: var(--bg-soft); }
+        .map-frame iframe { width: 100%; height: 100%; min-height: 430px; border: 0; filter: saturate(.72) contrast(1.02); }
+        .contact-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 60px; align-items: start; }
+        .contact-form { padding: 34px; border-radius: 22px; display: grid; gap: 16px; }
+        .contact-form label { display: grid; gap: 7px; color: var(--muted); font-size: .77rem; }
+        .contact-form input, .contact-form textarea { width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 14px 15px; color: var(--cream); background: rgba(255,255,255,.035); }
+        .contact-form textarea { min-height: 130px; resize: vertical; }
+        .form-status { min-height: 1.5rem; margin: 0; font-size: .82rem; color: var(--gold); }
+        .connect-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+        .connect-links a, .connect-links button { border: 1px solid var(--line); padding: 10px 15px; border-radius: 99px; background: rgba(255,255,255,.03); color: var(--muted); font-size: .78rem; }
+        .connect-links .unconfigured { opacity: .55; cursor: not-allowed; }
+        footer { padding: 60px 0 26px; border-top: 1px solid var(--line); background: rgba(0,0,0,.13); }
+        .footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 35px; }
+        .footer-heading { color: var(--gold); font-size: .68rem; text-transform: uppercase; letter-spacing: .17em; margin-bottom: 16px; }
+        .footer-links { display: grid; gap: 9px; color: var(--muted); font-size: .82rem; }
+        .footer-links a:hover { color: var(--gold); }
+        .footer-bottom { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 18px; color: #86796d; font-size: .72rem; display: flex; justify-content: space-between; gap: 12px; }
+        .loader { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--bg); transition: opacity .55s ease, visibility .55s ease; }
+        .loader.done { opacity: 0; visibility: hidden; }
+        .loader-inner { text-align: center; }
+        .loader-logo { font: italic 2.3rem var(--serif); color: var(--gold); animation: logo-glow 1.4s ease-in-out infinite alternate; }
+        .loader-bar { width: 160px; height: 2px; margin: 17px auto; overflow: hidden; background: rgba(255,255,255,.15); }
+        .loader-bar::after { content: ""; display: block; width: 50%; height: 100%; background: var(--gold); animation: loader 1.1s ease-in-out infinite; }
+        @keyframes loader { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+        @keyframes logo-glow { to { text-shadow: 0 0 26px rgba(215,173,85,.75); } }
+        .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+        .reveal.visible { opacity: 1; transform: none; }
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+        @media (max-width: 1050px) {
+            .nav-links { gap: 13px; }.nav-links a:not(.gold-button) { font-size: .72rem; }
+            .nav-links .gold-button { padding-inline: 14px; }
+            .gallery-grid { grid-template-columns: repeat(3,1fr); }
+        }
+        @media (max-width: 820px) {
+            .section { padding: 82px 0; }
+            .nav-inner { width: min(100% - 36px, 700px); }
+            .nav-links { display: none; }
+            .menu-toggle { display: block; }
+            .mobile-links { position: absolute; top: calc(100% + 6px); left: 18px; right: 18px; padding: 16px; border-radius: 17px; display: none; gap: 2px; background: rgba(30,18,11,.96); border: 1px solid var(--line); box-shadow: 0 16px 40px rgba(0,0,0,.35); }
+            .mobile-links.open { display: grid; }
+            .mobile-links a { padding: 10px 12px; border-radius: 9px; font-size: .87rem; }
+            .mobile-links a:hover { background: rgba(215,173,85,.08); color: var(--gold); }
+            .mobile-links .gold-button { margin-top: 6px; }
+            .about-grid, .royal-wrap, .offer-layout, .visit-grid, .contact-grid { grid-template-columns: 1fr; gap: 35px; }
+            .about-image img { height: 440px; }
+            .menu-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+            .royal-wrap { gap: 46px; }
+            .royal-card-shell { max-width: 600px; width: 100%; margin: auto; }
+            .offer-feature { min-height: 430px; }
+            .map-frame, .map-frame iframe { min-height: 360px; }
+            .footer-grid { grid-template-columns: repeat(2,1fr); }
+        }
+        @media (max-width: 560px) {
+            html { scroll-padding-top: 75px; }
+            .wrap { width: calc(100% - 36px); }
+            .section { padding: 68px 0; }
+            .hero { height: auto; min-height: 790px; }
+            .hero-copy { padding: 145px 18px 210px; }
+            .hero h1 { font-size: clamp(3.3rem,15vw,5.1rem); }
+            .hero-food.burger { right: 3%; top: 31%; }.hero-food.pizza { left: 2%; top: 48%; }
+            .bean-one { left: 9%; top: 29%; }.bean-two { right: 9%; top: 51%; }
+            .hero-coffee { bottom: -44px; width: 270px; }.hero-coffee img { height: 270px; }
+            .hero-actions { flex-direction: column; align-items: center; }.hero-actions a { width: min(100%,290px); }
+            .about-image img { height: 350px; }.image-note { right: -7px; bottom: 22px; }
+            .menu-grid { grid-template-columns: 1fr; }
+            .menu-photo { height: 245px; }
+            .filter-list { gap: 7px; }.filter-button { padding: 9px 12px; font-size: .71rem; }
+            .royal-card { padding: 22px; }.royal-card-title { font-size: 1.35rem; }.royal-card-mark { font-size: 1rem; margin-top: 34px; }.royal-card-bottom { margin-top: 26px; }
+            .offer-feature { min-height: 450px; }.offer-copy { inset-inline: 20px; bottom: 22px; }
+            .offer-side, .visit-card, .contact-form { padding: 25px; }
+            .gallery-grid { grid-template-columns: repeat(2,1fr); grid-auto-rows: 155px; gap: 9px; }
+            .gallery-item:nth-child(1), .gallery-item:nth-child(6) { grid-row: span 2; }.gallery-item:nth-child(3) { grid-column: span 2; }
+            .footer-grid { gap: 27px 18px; }.footer-bottom { flex-direction: column; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+            .reveal { opacity: 1; transform: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="loader" id="loader" aria-label="Loading Aura & Aroma Cafe">
+        <div class="loader-inner"><div class="loader-logo">Aura & Aroma</div><div class="loader-bar"></div><span class="section-kicker">Cafe</span></div>
+    </div>
+
+    <header class="nav" id="navbar">
+        <nav class="nav-inner" aria-label="Main navigation">
+            <a class="brand" href="#home" aria-label="Aura & Aroma Cafe home">
+                <span class="brand-mark" aria-hidden="true">A</span>
+                <span class="brand-name">Aura & Aroma<span class="brand-sub">Cafe · Palwal</span></span>
+            </a>
+            <div class="nav-links">
+                <a href="#home">Home</a><a href="#about">About</a><a href="#menu">Menu</a>
+                <a href="#offers">Special Offers</a><a href="#royal">Royal Treats</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+                <a class="gold-button" href="#visit">Visit Us <span aria-hidden="true">↗</span></a>
+            </div>
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-links"><span></span></button>
+            <div class="mobile-links glass" id="mobile-links">
+                <a href="#home">Home</a><a href="#about">About</a><a href="#menu">Menu</a><a href="#offers">Special Offers</a>
+                <a href="#royal">Royal Treats</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+                <a class="gold-button" href="#visit">Visit Us ↗</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="home" aria-labelledby="hero-title">
+            <div class="bean bean-one" aria-hidden="true"></div><div class="bean bean-two" aria-hidden="true"></div><div class="bean bean-three" aria-hidden="true"></div>
+            <img class="hero-food burger" src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&q=80&w=300" alt="" fetchpriority="high">
+            <img class="hero-food pizza" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&q=80&w=300" alt="" fetchpriority="high">
+            <div class="hero-copy">
+                <p class="section-kicker">Feel the Aura, Savor the Aroma</p>
+                <h1 id="hero-title">Where Every Bite<br><em>Creates a Memory.</em></h1>
+                <p>Discover delicious food, irresistible flavours, and unforgettable moments at Aura & Aroma Cafe.</p>
+                <div class="hero-actions"><a class="gold-button" href="#menu">Explore Our Menu <span aria-hidden="true">↓</span></a><a class="outline-button" href="#about">Discover Our Cafe</a></div>
+                <div class="hero-stamp">Good Coffee. Good Food. Good Mood. Great Moments.</div>
+            </div>
+            <div class="hero-coffee" data-parallax="0.025"><img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&q=85&w=850" alt="Freshly brewed coffee in a ceramic cup" fetchpriority="high"></div>
+            <a class="scroll-cue" href="#about">Scroll to explore<span></span></a>
+        </section>
+
+        <section class="section" id="about">
+            <div class="wrap about-grid">
+                <div class="about-image glass reveal">
+                    <img loading="lazy" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=85&w=1000" alt="Warm, inviting cafe interior">
+                    <div class="image-note"><strong>Make it a moment.</strong><span>Good things happen around the table.</span></div>
+                </div>
+                <div class="about-copy reveal">
+                    <span class="section-kicker">More Than Just a Cafe.</span>
+                    <h2 class="section-title">A little pause.<br>A lot to savour.</h2>
+                    <p>At Aura & Aroma Cafe, we believe every cup, every bite, and every moment should be special. Our café brings together delicious food, refreshing beverages, and a welcoming atmosphere where friends and families can create beautiful memories.</p>
+                    <div class="about-hours glass"><span aria-hidden="true">◷</span><div><strong id="about-hours">10:00 AM – 9:00 PM</strong><span>Opening hours</span></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section menu-section" id="menu">
+            <div class="wrap">
+                <div class="section-heading reveal">
+                    <span class="section-kicker">A little something for every craving</span>
+                    <h2 class="section-title">Explore Our Menu</h2>
+                    <p class="section-intro">Browse our cafe favourites. Prices, preparation details, and today's availability are best confirmed with our team.</p>
+                    <div class="filter-list" id="menu-filters" aria-label="Menu categories">
+                        <button class="filter-button" type="button" data-category="all" aria-pressed="true">All</button>
+                        <button class="filter-button" type="button" data-category="chinese" aria-pressed="false">Chinese Specials</button>
+                        <button class="filter-button" type="button" data-category="snacks" aria-pressed="false">Momos & Snacks</button>
+                        <button class="filter-button" type="button" data-category="burgers" aria-pressed="false">Burgers & Sandwiches</button>
+                        <button class="filter-button" type="button" data-category="pizza" aria-pressed="false">Pizza</button>
+                        <button class="filter-button" type="button" data-category="beverages" aria-pressed="false">Beverages</button>
+                    </div>
+                    <div class="search-wrap"><label class="sr-only" for="menu-search">Search menu</label><input id="menu-search" type="search" placeholder="Search the menu…" autocomplete="off"></div>
+                </div>
+                <div class="menu-grid" id="menu-grid" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <section class="section" id="royal">
+            <div class="wrap royal-wrap">
+                <div class="royal-copy reveal">
+                    <span class="section-kicker">A little extra, just for you</span>
+                    <h2 class="section-title">ROYAL TREATS<br><em class="gold">Taste More. Enjoy More.</em></h2>
+                    <p class="section-intro">Join our Royal Treats family and enjoy exclusive café offers, exciting combos, and special member-only deals.</p>
+                    <div class="royal-benefit"><span class="benefit-mark" aria-hidden="true">✦</span><div><strong>Exclusive offers</strong><p>Discover member-only deals and cafe specials.</p></div></div>
+                    <div class="royal-benefit"><span class="benefit-mark" aria-hidden="true">♡</span><div><strong>Made for good moments</strong><p>Stay close to the flavours and offers you love.</p></div></div>
+                    <a class="gold-button" id="join-royal" href="#contact">Join Royal Treats <span aria-hidden="true">↗</span></a>
+                </div>
+                <div class="royal-card-shell reveal">
+                    <div class="royal-card" id="royal-card" aria-label="Royal Treats gold membership card visual">
+                        <div class="royal-card-top"><div class="royal-card-title">Royal Treats</div><div class="royal-card-brand">Aura & Aroma<br>Cafe</div></div>
+                        <div class="royal-card-mark">A little more to savour.</div>
+                        <div class="royal-card-bottom"><div>MEMBER PRIVILEGES<strong>Taste More. Enjoy More.</strong></div><div aria-hidden="true">✦</div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section offers-section" id="offers">
+            <div class="wrap">
+                <div class="section-heading reveal"><span class="section-kicker">A reason to make it a cafe day</span><h2 class="section-title">Special Offers</h2><p class="section-intro">A treat for Royal Treats members. Ask our team about availability and applicable conditions.</p></div>
+                <div class="offer-layout">
+                    <article class="offer-feature reveal" id="offer-feature">
+                        <img loading="lazy" src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&q=85&w=1100" alt="Classic burger served with fries">
+                        <div class="offer-copy">
+                            <span class="offer-badge" id="offer-badge">THURSDAY SPECIAL</span>
+                            <h3 id="offer-title">ROYAL COMBO</h3>
+                            <p id="offer-description">Classic Veg Burger + French Fries + Cold Drink.</p>
+                            <div class="offer-prices"><strong id="offer-special">₹99</strong><del id="offer-regular">₹129</del></div>
+                            <p class="offer-terms" id="offer-terms">For Royal Treats members only, subject to offer conditions.</p>
+                            <p class="offer-terms" id="offer-countdown" hidden></p>
+                            <button class="gold-button" id="share-offer" type="button">Share this offer <span aria-hidden="true">↗</span></button>
+                        </div>
+                    </article>
+                    <div class="offer-feature glass" id="offer-empty" hidden style="display:grid;place-items:center;padding:30px;text-align:center"><p class="muted">No current offers. Please check back soon.</p></div>
+                    <aside class="offer-side glass reveal">
+                        <span class="section-kicker">For our Royal Treats family</span>
+                        <h3>A little more joy<br>in every visit.</h3>
+                        <p>Ask our cafe team about current Royal Treats offers, membership, and applicable conditions.</p>
+                        <a class="outline-button" href="#contact">Ask us about Royal Treats <span aria-hidden="true">↗</span></a>
+                        <details class="manage-offer" id="admin-panel">
+                            <summary>Cafe owner dashboard</summary>
+                            <div class="backend-status" id="backend-status" role="status" data-state="loading">Connecting to live cafe services…</div>
+                            <form class="admin-form admin-login" id="admin-login">
+                                <label>Email<input name="email" type="email" autocomplete="username" required></label>
+                                <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+                                <button class="gold-button" type="submit">Owner sign in</button>
+                                <p class="form-status" id="admin-login-status" role="status" aria-live="polite"></p>
+                            </form>
+                            <div class="admin-workspace" id="admin-workspace" hidden>
+                                <div class="admin-inline-actions"><span id="admin-identity" class="editor-note"></span><button class="small-button" id="admin-signout" type="button">Sign out</button></div>
+                                <h3 class="admin-subheading">Manage the offer</h3>
+                                <form class="admin-form" id="offer-form">
+                                    <label>Offer label<input name="badge" maxlength="60" required></label>
+                                    <label>Offer name<input name="title" maxlength="100" required></label>
+                                    <label>What's included<textarea name="description" maxlength="500" required></textarea></label>
+                                    <label>Special price<input name="special_price" maxlength="40" required></label>
+                                    <label>Regular price<input name="regular_price" maxlength="40"></label>
+                                    <label>Terms<textarea name="terms" maxlength="500"></textarea></label>
+                                    <label>Offer expiry (optional)<input name="expires_at" type="datetime-local"></label>
+                                    <label><span><input name="active" type="checkbox" checked> Offer is active</span></label>
+                                    <button class="gold-button" type="submit">Publish offer to everyone</button>
+                                    <p class="form-status" id="offer-status" role="status" aria-live="polite"></p>
+                                </form>
+                                <h3 class="admin-subheading">Cafe details and contact</h3>
+                                <form class="admin-form" id="settings-form">
+                                    <label>Address<textarea name="address" maxlength="300" required></textarea></label>
+                                    <label>Opening hours<input name="opening_hours" maxlength="120" required></label>
+                                    <label>Phone<input name="phone" maxlength="30"></label>
+                                    <label>WhatsApp number, digits with country code<input name="whatsapp_number" maxlength="20" pattern="[0-9]*"></label>
+                                    <label>Instagram URL (optional)<input name="instagram_url" type="url" pattern="https://(www\.)?instagram\.com/.+"></label>
+                                    <button class="gold-button" type="submit">Update cafe details</button>
+                                    <p class="form-status" id="settings-status" role="status" aria-live="polite"></p>
+                                </form>
+                                <h3 class="admin-subheading">Menu items</h3>
+                                <form class="admin-form" id="menu-item-form">
+                                    <input type="hidden" name="id">
+                                    <label>Name<input name="name" maxlength="100" required></label>
+                                    <label>Category<select name="category" required><option value="chinese">Chinese Specials</option><option value="snacks">Momos & Snacks</option><option value="burgers">Burgers & Sandwiches</option><option value="pizza">Pizza</option><option value="beverages">Beverages</option></select></label>
+                                    <label>Category label<input name="label" maxlength="80" required></label>
+                                    <label>Description<textarea name="description" maxlength="500" required></textarea></label>
+                                    <label>Image URL (HTTPS)<input name="image_url" type="url" pattern="https://.+" required></label>
+                                    <label>Image alt text<input name="alt_text" maxlength="160" required></label>
+                                    <label>Price (optional)<input name="price" maxlength="40" placeholder="Leave blank if not set"></label>
+                                    <label>Display order<input name="sort_order" type="number" step="1" value="100" required></label>
+                                    <label><span><input name="active" type="checkbox" checked> Show on public menu</span></label>
+                                    <div class="admin-inline-actions"><button class="gold-button" type="submit">Save menu item</button><button class="small-button" id="menu-item-cancel" type="button">Clear form</button></div>
+                                    <p class="form-status" id="menu-status" role="status" aria-live="polite"></p>
+                                </form>
+                                <div class="admin-list" id="admin-menu-list"></div>
+                                <h3 class="admin-subheading">Customer messages</h3>
+                                <p class="editor-note">Private inbox; only signed-in cafe admins can read these requests.</p>
+                                <div class="admin-list" id="admin-inbox"></div>
+                            </div>
+                        </details>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="gallery">
+            <div class="wrap">
+                <div class="section-heading reveal"><span class="section-kicker">A feast for the eyes</span><h2 class="section-title">The Aura & Aroma Gallery</h2><p class="section-intro">A glimpse of the food and atmosphere we love. Tap any image to take a closer look.</p></div>
+                <div class="gallery-controls" id="gallery-filters" aria-label="Gallery categories">
+                    <button class="filter-button" type="button" data-gallery-category="all" aria-pressed="true">All</button>
+                    <button class="filter-button" type="button" data-gallery-category="food" aria-pressed="false">Food</button>
+                    <button class="filter-button" type="button" data-gallery-category="ambience" aria-pressed="false">Ambience</button>
+                </div>
+                <div class="gallery-grid" id="gallery-grid"></div>
+            </div>
+        </section>
+
+        <section class="section" id="visit">
+            <div class="wrap">
+                <div class="section-heading reveal"><span class="section-kicker">We saved you a seat</span><h2 class="section-title">Your Next Favourite Place Is Here.</h2></div>
+                <div class="visit-grid">
+                    <div class="visit-card glass reveal">
+                        <span class="section-kicker">Come on over</span>
+                        <div class="visit-detail"><span>Find us</span><p id="visit-address" style="white-space:pre-line">Aura & Aroma Cafe<br>Dudhola, University Road<br>Palwal, Haryana, India.</p></div>
+                        <div class="visit-detail"><span>Opening hours</span><p id="visit-hours">10:00 AM – 9:00 PM</p></div>
+                        <a class="gold-button" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Aura%20%26%20Aroma%20Cafe%2C%20Dudhola%2C%20University%20Road%2C%20Palwal%2C%20Haryana%2C%20India">Get Directions <span aria-hidden="true">↗</span></a>
+                    </div>
+                    <div class="map-frame reveal">
+                        <iframe title="Google Maps search for Aura & Aroma Cafe in Dudhola, Palwal" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Aura%20%26%20Aroma%20Cafe%2C%20Dudhola%2C%20University%20Road%2C%20Palwal%2C%20Haryana%2C%20India&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="contact">
+            <div class="wrap contact-grid">
+                <div class="reveal">
+                    <span class="section-kicker">We'd love to hear from you</span>
+                    <h2 class="section-title">Let's Connect.</h2>
+                    <p class="section-intro">Questions about visiting, the menu, or Royal Treats? Send us a note or find us in Dudhola.</p>
+                    <div class="connect-links">
+                        <a id="whatsapp-link" href="https://wa.me/918295357959" target="_blank" rel="noopener noreferrer" hidden>WhatsApp · +91 82953 57959</a>
+                        <a id="phone-link" href="tel:+918295357959" hidden>Call · +91 82953 57959</a>
+                        <a id="instagram-link" target="_blank" rel="noopener noreferrer" hidden>Instagram</a>
+                        <span class="editor-note" id="instagram-placeholder">Instagram link not configured</span>
+                    </div>
+                </div>
+                <form class="contact-form glass reveal" id="contact-form">
+                    <h3 class="serif" style="font-size:1.55rem;font-weight:500;margin:0">Send a message</h3>
+                    <label for="contact-name">Your name<input id="contact-name" name="name" type="text" autocomplete="name" maxlength="100" required placeholder="Name"></label>
+                    <label for="contact-phone">Phone number<input id="contact-phone" name="phone" type="tel" autocomplete="tel" maxlength="25" required pattern=".{7,25}" title="Enter a valid phone number" placeholder="Your phone number"></label>
+                    <label for="contact-message">Message<textarea id="contact-message" name="message" maxlength="1000" required placeholder="How can we help?"></textarea></label>
+                    <button class="gold-button" type="submit">Send message <span aria-hidden="true">↗</span></button>
+                    <p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
+                    <p class="editor-note">When live services are enabled, messages are stored in the private cafe owner inbox. Email notifications are not configured.</p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <div class="footer-grid">
+                <div><a class="brand" href="#home"><span class="brand-mark">A</span><span class="brand-name">Aura & Aroma<span class="brand-sub">Cafe</span></span></a><p class="muted" style="max-width:280px;font-size:.84rem;margin-top:18px">Good Coffee. Good Food. Good Mood. Great Moments.</p></div>
+                <div><div class="footer-heading">Explore</div><div class="footer-links"><a href="#about">About</a><a href="#menu">Menu</a><a href="#offers">Special Offers</a><a href="#gallery">Gallery</a></div></div>
+                <div><div class="footer-heading">The Cafe</div><div class="footer-links"><a href="#royal">Royal Treats</a><a href="#visit">Location & Hours</a><a href="#contact">Contact</a><a href="#menu">Chinese Specials</a></div></div>
+                <div><div class="footer-heading">Find Us</div><div class="footer-links"><span id="footer-address">Dudhola, University Road · Palwal, Haryana</span><span id="footer-hours">10:00 AM – 9:00 PM</span><a id="footer-directions" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=Aura%20%26%20Aroma%20Cafe%2C%20Dudhola%2C%20University%20Road%2C%20Palwal%2C%20Haryana%2C%20India">Get directions ↗</a></div></div>
+            </div>
+            <div class="footer-bottom"><span>© <span id="copyright-year"></span> Aura & Aroma Cafe. All rights reserved.</span><span>Feel the Aura, Savor the Aroma.</span></div>
+        </div>
+    </footer>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery image" hidden>
+        <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close image">×</button>
+        <figure style="margin:0;text-align:center"><img id="lightbox-image" alt=""><figcaption class="lightbox-caption" id="lightbox-caption"></figcaption></figure>
+    </div>
+
+    <script>
+        const CAFE_CONFIG = {
+            phone: "+91 82953 57959",
+            whatsappNumber: "918295357959",
+            instagramUrl: ""
+        };
+        const defaultSettings = {
+            id: "main",
+            address: "Aura & Aroma Cafe\nDudhola, University Road\nPalwal, Haryana, India.",
+            opening_hours: "10:00 AM – 9:00 PM",
+            phone: CAFE_CONFIG.phone,
+            whatsapp_number: CAFE_CONFIG.whatsappNumber,
+            instagram_url: ""
+        };
+
+        let menuItems = [
+            { id: "hakka-noodles", name: "Hakka Noodles", category: "chinese", label: "Chinese Specials", image_url: "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&q=82&w=700", alt_text: "Hakka noodles", description: "Ask our team about today's availability and preparation details." },
+            { id: "fried-rice", name: "Fried Rice", category: "chinese", label: "Chinese Specials", image_url: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&q=82&w=700", alt_text: "Fried rice", description: "Ask our team about today's availability and preparation details." },
+            { id: "veg-manchurian", name: "Veg Manchurian", category: "chinese", label: "Chinese Specials", image_url: "https://images.unsplash.com/photo-1625938145744-e380515399bf?auto=format&fit=crop&q=82&w=700", alt_text: "Vegetable Manchurian", description: "Ask our team about today's availability and preparation details." },
+            { id: "momos", name: "Momos", category: "snacks", label: "Momos & Snacks", image_url: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&q=82&w=700", alt_text: "Momos", description: "Ask our team about available options and preparation details." },
+            { id: "spring-rolls", name: "Spring Rolls", category: "snacks", label: "Momos & Snacks", image_url: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&q=82&w=700", alt_text: "Spring rolls", description: "Ask our team about today's availability and preparation details." },
+            { id: "classic-veg-burger", name: "Classic Veg Burger", category: "burgers", label: "Burgers & Sandwiches", image_url: "https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&q=82&w=700", alt_text: "Classic veg burger", description: "Ask our team about today's availability and preparation details." },
+            { id: "sandwiches", name: "Sandwiches", category: "burgers", label: "Burgers & Sandwiches", image_url: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&q=82&w=700", alt_text: "Cafe sandwich", description: "Ask our team about available options and preparation details." },
+            { id: "pizza-varieties", name: "Pizza Varieties", category: "pizza", label: "Pizza", image_url: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&q=82&w=700", alt_text: "Pizza", description: "Ask our team about available varieties and today's options." },
+            { id: "cold-drinks", name: "Cold Drinks", category: "beverages", label: "Beverages", image_url: "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&q=82&w=700", alt_text: "Refreshing cold drink", description: "Ask our team about available beverage options." },
+            { id: "coffee", name: "Coffee", category: "beverages", label: "Beverages", image_url: "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&q=82&w=700", alt_text: "Cup of coffee", description: "Ask our team about available coffee options." },
+            { id: "other-beverages", name: "Other Beverages", category: "beverages", label: "Beverages", image_url: "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&q=82&w=700", alt_text: "Refreshing beverage", description: "Ask our team about available beverage options." }
+        ];
+        const galleryItems = [
+            { title: "Cafe Burger", category: "food", image: "photo-1571091718767-18b5b1457add", alt: "Cafe-style burger" },
+            { title: "Freshly Baked Pizza", category: "food", image: "photo-1513104890138-7c749659a591", alt: "Freshly baked pizza" },
+            { title: "Momos", category: "food", image: "photo-1601050690597-df0568f70950", alt: "Momos served at a cafe" },
+            { title: "Hakka Noodles", category: "food", image: "photo-1585032226651-759b368d7246", alt: "Hakka noodles" },
+            { title: "Fried Rice", category: "food", image: "photo-1603133872878-684f208fb84b", alt: "Fried rice" },
+            { title: "Cafe Ambience", category: "ambience", image: "photo-1554118811-1e0d58224f24", alt: "Warm cafe interior" },
+            { title: "Manchurian", category: "food", image: "photo-1625938145744-e380515399bf", alt: "Vegetable Manchurian" },
+            { title: "Spring Rolls", category: "food", image: "photo-1601050690597-df0568f70950", alt: "Crispy spring rolls" },
+            { title: "Coffee Moment", category: "food", image: "photo-1517701604599-bb29b565090c", alt: "Coffee in a ceramic cup" },
+            { title: "A Place to Gather", category: "ambience", image: "photo-1497366754035-f200968a6e72", alt: "Inviting cafe seating" }
+        ];
+        const defaultOffer = {
+            badge: "THURSDAY SPECIAL",
+            title: "ROYAL COMBO",
+            description: "Classic Veg Burger + French Fries + Cold Drink.",
+            special_price: "₹99",
+            regular_price: "₹129",
+            terms: "For Royal Treats members only, subject to offer conditions.",
+            image_url: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&q=85&w=1100",
+            expires_at: null,
+            active: true
+        };
+        let supabaseClient = null;
+        let currentAdmin = null;
+        let realtimeChannel = null;
+        let offerCountdownTimer = null;
+        let currentOffer = { ...defaultOffer };
+        const imageUrl = (id, width) => `https://images.unsplash.com/${id}?auto=format&fit=crop&q=82&w=${width}`;
+        const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (character) => ({
+            "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+        })[character]);
+        const menuGrid = document.getElementById("menu-grid");
+        const menuSearch = document.getElementById("menu-search");
+        let activeMenuCategory = "all";
+
+        function renderMenu() {
+            const query = menuSearch.value.trim().toLocaleLowerCase();
+            const visibleItems = menuItems.filter((item) => (activeMenuCategory === "all" || item.category === activeMenuCategory) &&
+                `${item.name} ${item.label}`.toLocaleLowerCase().includes(query) && (currentAdmin || item.active !== false));
+            menuGrid.innerHTML = visibleItems.length ? visibleItems.map((item) => `
+                <article class="menu-card glass" data-category="${item.category}">
+                    <div class="menu-photo"><img loading="lazy" src="${escapeHtml(item.image_url || imageUrl(item.image, 700))}" alt="${escapeHtml(item.alt_text || item.alt || item.name)}"></div>
+                    <div class="menu-card-content">
+                        <div class="menu-card-top"><h3>${escapeHtml(item.name)}</h3><span class="menu-category">${escapeHtml(item.label)}</span></div>
+                        <p>${escapeHtml(item.description || item.detail || "")}</p>
+                        <div class="menu-card-bottom"><span class="price-placeholder">${item.price ? `₹ ${escapeHtml(item.price)}` : "Price: ask in cafe"}</span>
+                            <div class="admin-inline-actions">
+                                ${currentAdmin ? `<button class="small-button edit-menu-item" type="button" data-id="${escapeHtml(item.id)}">Edit</button>` : ""}
+                                <button class="favorite-button" type="button" aria-label="Add ${escapeHtml(item.name)} to favourites" aria-pressed="false">♡</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>`).join("") : `<p class="empty-results">No menu items match that search. Try another name or category.</p>`;
+            menuGrid.querySelectorAll(".edit-menu-item").forEach((button) => button.addEventListener("click", () => editMenuItem(button.dataset.id)));
+            menuGrid.querySelectorAll(".favorite-button").forEach((button) => {
+                const itemName = button.getAttribute("aria-label").replace("Add ", "").replace(" to favourites", "");
+                const favorites = JSON.parse(localStorage.getItem("aura-favourites") || "[]");
+                const isFavorite = favorites.includes(itemName);
+                button.setAttribute("aria-pressed", String(isFavorite));
+                button.textContent = isFavorite ? "♥" : "♡";
+                button.addEventListener("click", () => {
+                    const saved = JSON.parse(localStorage.getItem("aura-favourites") || "[]");
+                    const next = saved.includes(itemName) ? saved.filter((name) => name !== itemName) : [...saved, itemName];
+                    localStorage.setItem("aura-favourites", JSON.stringify(next));
+                    button.setAttribute("aria-pressed", String(next.includes(itemName)));
+                    button.textContent = next.includes(itemName) ? "♥" : "♡";
+                });
+            });
+        }
+        document.querySelectorAll("[data-category]").forEach((button) => {
+            if (button.closest("#menu-filters")) button.addEventListener("click", () => {
+                activeMenuCategory = button.dataset.category;
+                document.querySelectorAll("#menu-filters [data-category]").forEach((filter) => filter.setAttribute("aria-pressed", String(filter === button)));
+                renderMenu();
+            });
+        });
+        menuSearch.addEventListener("input", renderMenu);
+        renderMenu();
+
+        function renderGallery(category = "all") {
+            const grid = document.getElementById("gallery-grid");
+            const items = galleryItems.filter((item) => category === "all" || item.category === category);
+            grid.innerHTML = items.map((item) => `<button class="gallery-item" type="button" data-title="${item.title}" data-alt="${item.alt}" data-image="${imageUrl(item.image, 1400)}" aria-label="View ${item.title}">
+                <img loading="lazy" src="${imageUrl(item.image, 650)}" alt="${item.alt}"><span class="gallery-label">${item.title}</span></button>`).join("");
+            grid.querySelectorAll(".gallery-item").forEach((item) => item.addEventListener("click", () => openLightbox(item)));
+        }
+        document.querySelectorAll("[data-gallery-category]").forEach((button) => button.addEventListener("click", () => {
+            document.querySelectorAll("[data-gallery-category]").forEach((filter) => filter.setAttribute("aria-pressed", String(filter === button)));
+            renderGallery(button.dataset.galleryCategory);
+        }));
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImage = document.getElementById("lightbox-image");
+        let previousFocus;
+        function openLightbox(item) {
+            previousFocus = document.activeElement;
+            lightboxImage.src = item.dataset.image;
+            lightboxImage.alt = item.dataset.alt;
+            document.getElementById("lightbox-caption").textContent = item.dataset.title;
+            lightbox.hidden = false;
+            document.body.style.overflow = "hidden";
+            document.getElementById("lightbox-close").focus();
+        }
+        function closeLightbox() {
+            lightbox.hidden = true;
+            lightboxImage.removeAttribute("src");
+            document.body.style.overflow = "";
+            if (previousFocus) previousFocus.focus();
+        }
+        document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+        lightbox.addEventListener("click", (event) => { if (event.target === lightbox) closeLightbox(); });
+        document.addEventListener("keydown", (event) => { if (event.key === "Escape" && !lightbox.hidden) closeLightbox(); });
+        renderGallery();
+
+        function displayOffer(offer) {
+            currentOffer = offer;
+            document.getElementById("offer-feature").hidden = false;
+            document.getElementById("offer-empty").hidden = true;
+            document.getElementById("offer-badge").textContent = offer.badge;
+            document.getElementById("offer-title").textContent = offer.title;
+            document.getElementById("offer-description").textContent = offer.description;
+            document.getElementById("offer-special").textContent = offer.special_price;
+            document.getElementById("offer-regular").textContent = offer.regular_price || "";
+            document.getElementById("offer-regular").hidden = !offer.regular_price;
+            document.getElementById("offer-terms").textContent = offer.terms;
+            if (offer.image_url) document.querySelector("#offer-feature > img").src = offer.image_url;
+            const countdown = document.getElementById("offer-countdown");
+            if (offerCountdownTimer) {
+                window.clearInterval(offerCountdownTimer);
+                offerCountdownTimer = null;
+            }
+            if (offer.expires_at) {
+                const expiry = new Date(offer.expires_at);
+                countdown.hidden = false;
+                const updateCountdown = () => {
+                    const remaining = expiry.getTime() - Date.now();
+                    if (remaining <= 0) {
+                        countdown.textContent = "This offer has expired.";
+                        return;
+                    }
+                    const days = Math.floor(remaining / 86400000);
+                    const hours = Math.floor((remaining % 86400000) / 3600000);
+                    const minutes = Math.floor((remaining % 3600000) / 60000);
+                    const seconds = Math.floor((remaining % 60000) / 1000);
+                    countdown.textContent = `Offer ends in ${days ? `${days}d ` : ""}${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}.`;
+                };
+                updateCountdown();
+                if (expiry.getTime() > Date.now()) offerCountdownTimer = window.setInterval(updateCountdown, 1000);
+            } else {
+                countdown.hidden = true;
+                countdown.textContent = "";
+            }
+        }
+        displayOffer(defaultOffer);
+        document.getElementById("share-offer").addEventListener("click", async () => {
+            const current = currentOffer;
+            const shareData = { title: `${current.title} | Aura & Aroma Cafe`, text: `${current.badge}: ${current.description} Special price ${current.special}. ${current.terms}`, url: location.href.split("#")[0] + "#offers" };
+            try {
+                if (navigator.share) await navigator.share(shareData);
+                else if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(`${shareData.text} ${shareData.url}`);
+                    document.getElementById("share-offer").innerHTML = "Offer link copied ✓";
+                    setTimeout(() => { document.getElementById("share-offer").innerHTML = "Share this offer <span aria-hidden=\"true\">↗</span>"; }, 2200);
+                } else {
+                    window.prompt("Copy this offer to share:", `${shareData.text} ${shareData.url}`);
+                }
+            } catch (error) {
+                if (error.name !== "AbortError") document.getElementById("offer-terms").textContent = "Sharing is unavailable here. You can ask our cafe team about this offer.";
+            }
+        });
+
+        const contactPhone = document.getElementById("contact-phone");
+        const validatePhone = () => {
+            const valid = /^[+0-9(). -]{7,25}$/.test(contactPhone.value);
+            contactPhone.setCustomValidity(valid ? "" : "Enter a valid phone number using digits and optional spaces or punctuation.");
+        };
+        contactPhone.addEventListener("input", validatePhone);
+        document.getElementById("contact-form").addEventListener("submit", (event) => {
+            event.preventDefault();
+            const status = document.getElementById("contact-status");
+            validatePhone();
+            if (!event.currentTarget.reportValidity()) return;
+            if (!supabaseClient) {
+                status.textContent = "Live contact services are not configured, so your message was not sent. Please contact the cafe directly.";
+                return;
+            }
+            const form = event.currentTarget;
+            const submit = form.querySelector('button[type="submit"]');
+            const values = Object.fromEntries(new FormData(form).entries());
+            submit.disabled = true;
+            status.textContent = "Sending your message…";
+            supabaseClient.from("contact_requests").insert({
+                name: values.name.trim(),
+                phone: values.phone.trim(),
+                message: values.message.trim()
+            }).then(({ error }) => {
+                if (error) throw error;
+                form.reset();
+                status.textContent = "Thanks — your message has been received by the cafe.";
+            }).catch((error) => {
+                console.error("Contact request could not be saved.", error);
+                status.textContent = "We couldn't send your message just now. Please try WhatsApp or visit the cafe.";
+            }).finally(() => { submit.disabled = false; });
+        });
+        document.getElementById("join-royal").addEventListener("click", () => {
+            document.getElementById("contact-message").value = "I'd like to know more about Royal Treats membership.";
+        });
+
+        const backendStatus = document.getElementById("backend-status");
+        const adminLogin = document.getElementById("admin-login");
+        const adminWorkspace = document.getElementById("admin-workspace");
+        const adminMenuList = document.getElementById("admin-menu-list");
+        const adminInbox = document.getElementById("admin-inbox");
+        const offerForm = document.getElementById("offer-form");
+        const menuItemForm = document.getElementById("menu-item-form");
+        const settingsForm = document.getElementById("settings-form");
+        const categoryLabels = {
+            chinese: "Chinese Specials", snacks: "Momos & Snacks",
+            burgers: "Burgers & Sandwiches", pizza: "Pizza", beverages: "Beverages"
+        };
+        function setBackendStatus(message, state) {
+            backendStatus.textContent = message;
+            backendStatus.dataset.state = state;
+        }
+        function toDateTimeInput(value) {
+            if (!value) return "";
+            const date = new Date(value);
+            date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
+            return date.toISOString().slice(0, 16);
+        }
+        function populateOfferForm(offer) {
+            ["badge", "title", "description", "special_price", "regular_price", "terms"].forEach((name) => {
+                offerForm.elements[name].value = offer[name] || "";
+            });
+            offerForm.elements.expires_at.value = toDateTimeInput(offer.expires_at);
+            offerForm.elements.active.checked = offer.active !== false;
+        }
+        async function loadLiveMenu() {
+            const { data, error } = await supabaseClient.from("menu_items")
+                .select("id,name,category,label,description,image_url,alt_text,price,active,sort_order")
+                .order("sort_order", { ascending: true });
+            if (error) {
+                console.error("Live menu could not be loaded.", error);
+                setBackendStatus("Live menu couldn't load. Check the Supabase table setup; showing the saved sample menu.", "error");
+                return;
+            }
+            menuItems = data || [];
+            renderMenu();
+            if (currentAdmin) renderAdminMenu();
+        }
+        async function loadLiveOffer() {
+            const { data, error } = await supabaseClient.from("offers")
+                .select("id,badge,title,description,special_price,regular_price,terms,image_url,active,expires_at")
+                .eq("active", true).order("updated_at", { ascending: false }).limit(1).maybeSingle();
+            if (error) {
+                console.error("Live offer could not be loaded.", error);
+                setBackendStatus("Live menu is connected, but offers could not be loaded. Check Supabase policies.", "error");
+                return;
+            }
+            if (data) {
+                displayOffer(data);
+                if (currentAdmin) populateOfferForm(data);
+            } else {
+                document.getElementById("offer-feature").hidden = true;
+                document.getElementById("offer-empty").hidden = false;
+                document.getElementById("offer-empty").querySelector("p").textContent = "No current offers. Please check back soon.";
+                if (currentAdmin) populateOfferForm({ ...defaultOffer, active: false });
+            }
+        }
+        function applyCafeSettings(settings) {
+            CAFE_CONFIG.phone = settings.phone || "";
+            CAFE_CONFIG.whatsappNumber = settings.whatsapp_number || "";
+            CAFE_CONFIG.instagramUrl = settings.instagram_url || "";
+            document.getElementById("about-hours").textContent = settings.opening_hours;
+            document.getElementById("visit-hours").textContent = settings.opening_hours;
+            document.getElementById("footer-hours").textContent = settings.opening_hours;
+            document.getElementById("visit-address").textContent = settings.address;
+            document.getElementById("footer-address").textContent = settings.address.replace(/\n/g, " · ");
+            const directions = new URL("https://www.google.com/maps/search/");
+            directions.searchParams.set("api", "1");
+            directions.searchParams.set("query", settings.address.replace(/\n/g, ", "));
+            document.querySelectorAll('#visit a[href*="google.com/maps"], #footer-directions').forEach((link) => { link.href = directions.href; });
+            const mapUrl = new URL("https://maps.google.com/maps");
+            mapUrl.searchParams.set("q", settings.address.replace(/\n/g, ", "));
+            mapUrl.searchParams.set("z", "13");
+            mapUrl.searchParams.set("output", "embed");
+            document.querySelector(".map-frame iframe").src = mapUrl.href;
+            const whatsapp = document.getElementById("whatsapp-link");
+            const whatsappNumber = CAFE_CONFIG.whatsappNumber.replace(/\D/g, "");
+            if (whatsappNumber.length >= 10) {
+                whatsapp.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent("Hi Aura & Aroma Cafe, I'd like to know more.")}`;
+                whatsapp.hidden = false;
+                whatsapp.textContent = `WhatsApp · ${CAFE_CONFIG.phone || "+" + whatsappNumber}`;
+            } else {
+                whatsapp.hidden = true;
+            }
+            const phoneLink = document.getElementById("phone-link");
+            const phoneDigits = CAFE_CONFIG.phone.replace(/[^+0-9]/g, "");
+            phoneLink.hidden = !phoneDigits;
+            if (phoneDigits) {
+                phoneLink.href = `tel:${phoneDigits}`;
+                phoneLink.textContent = `Call · ${CAFE_CONFIG.phone}`;
+            }
+            const instagram = document.getElementById("instagram-link");
+            const isInstagram = /^https:\/\/(www\.)?instagram\.com\//i.test(CAFE_CONFIG.instagramUrl);
+            instagram.hidden = !isInstagram;
+            document.getElementById("instagram-placeholder").hidden = isInstagram;
+            if (isInstagram) instagram.href = CAFE_CONFIG.instagramUrl;
+        }
+        async function loadLiveSettings() {
+            const { data, error } = await supabaseClient.from("cafe_settings")
+                .select("id,address,opening_hours,phone,whatsapp_number,instagram_url")
+                .eq("id", "main").maybeSingle();
+            if (error) {
+                console.error("Cafe details could not be loaded.", error);
+                setBackendStatus("Live menu loaded, but cafe contact settings could not be loaded.", "error");
+                return;
+            }
+            if (!data) return;
+            applyCafeSettings(data);
+            if (currentAdmin) {
+                Object.entries(data).forEach(([name, value]) => {
+                    if (settingsForm.elements[name]) settingsForm.elements[name].value = value ?? "";
+                });
+            }
+        }
+        function renderAdminMenu() {
+            if (!currentAdmin) return;
+            adminMenuList.innerHTML = menuItems.map((item) => `
+                <details>
+                    <summary>${escapeHtml(item.name)}${item.active === false ? " · hidden" : ""}</summary>
+                    <div class="admin-inline-actions" style="margin-top:10px">
+                        <button class="small-button" type="button" data-edit-menu="${escapeHtml(item.id)}">Edit</button>
+                        <button class="small-button" type="button" data-toggle-menu="${escapeHtml(item.id)}">${item.active === false ? "Publish" : "Hide"} item</button>
+                    </div>
+                </details>`).join("");
+            adminMenuList.querySelectorAll("[data-edit-menu]").forEach((button) => button.addEventListener("click", () => editMenuItem(button.dataset.editMenu)));
+            adminMenuList.querySelectorAll("[data-toggle-menu]").forEach((button) => button.addEventListener("click", () => toggleMenuItem(button.dataset.toggleMenu)));
+        }
+        function editMenuItem(id) {
+            if (!currentAdmin) return;
+            const item = menuItems.find((entry) => entry.id === id);
+            if (!item) return;
+            Object.entries({
+                id: item.id, name: item.name, category: item.category, label: item.label,
+                description: item.description, image_url: item.image_url, alt_text: item.alt_text,
+                price: item.price, sort_order: item.sort_order
+            }).forEach(([name, value]) => { menuItemForm.elements[name].value = value ?? ""; });
+            menuItemForm.elements.active.checked = item.active !== false;
+            document.getElementById("menu-status").textContent = `Editing ${item.name}.`;
+            menuItemForm.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+        async function toggleMenuItem(id) {
+            const item = menuItems.find((entry) => entry.id === id);
+            if (!currentAdmin || !item) return;
+            const { error } = await supabaseClient.from("menu_items").update({
+                active: item.active === false,
+                updated_at: new Date().toISOString()
+            }).eq("id", id);
+            if (error) {
+                console.error("Menu item visibility could not be updated.", error);
+                document.getElementById("menu-status").textContent = "Could not update the menu item. Please try again.";
+                return;
+            }
+            await loadLiveMenu();
+            document.getElementById("menu-status").textContent = "Menu visibility updated.";
+        }
+        async function loadInbox() {
+            if (!currentAdmin) return;
+            const { data, error } = await supabaseClient.from("contact_requests")
+                .select("id,name,phone,message,created_at,resolved")
+                .order("created_at", { ascending: false }).limit(50);
+            if (error) {
+                console.error("Customer inbox could not be loaded.", error);
+                adminInbox.textContent = "Inbox unavailable. Check contact-request permissions in Supabase.";
+                return;
+            }
+            adminInbox.innerHTML = data.length ? data.map((request) => `
+                <article class="admin-inbox-item">
+                    <strong>${escapeHtml(request.name)}</strong> · <a href="tel:${escapeHtml(request.phone)}">${escapeHtml(request.phone)}</a>
+                    <span class="editor-note"> · ${new Date(request.created_at).toLocaleString()}${request.resolved ? " · resolved" : ""}</span>
+                    <p>${escapeHtml(request.message)}</p>
+                    ${request.resolved ? "" : `<button class="small-button" type="button" data-resolve-request="${request.id}">Mark resolved</button>`}
+                </article>`).join("") : `<p class="editor-note">No messages yet.</p>`;
+            adminInbox.querySelectorAll("[data-resolve-request]").forEach((button) => button.addEventListener("click", async () => {
+                const { error: updateError } = await supabaseClient.from("contact_requests")
+                    .update({ resolved: true }).eq("id", Number(button.dataset.resolveRequest));
+                if (updateError) {
+                    console.error("Contact request could not be updated.", updateError);
+                    button.textContent = "Could not update";
+                    return;
+                }
+                await loadInbox();
+            }));
+        }
+        async function setAdminSession(session) {
+            const user = session?.user;
+            const authorized = user?.app_metadata?.role === "cafe_admin";
+            currentAdmin = authorized ? user : null;
+            adminLogin.hidden = authorized;
+            adminWorkspace.hidden = !authorized;
+            if (authorized) {
+                document.getElementById("admin-identity").textContent = `Signed in as ${user.email || "cafe admin"}`;
+                await Promise.all([loadLiveMenu(), loadLiveOffer(), loadLiveSettings(), loadInbox()]);
+                renderMenu();
+            } else {
+                renderMenu();
+                if (user) document.getElementById("admin-login-status").textContent = "This account does not have cafe admin access.";
+            }
+        }
+        adminLogin.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            if (!supabaseClient) {
+                document.getElementById("admin-login-status").textContent = "Live services are not configured.";
+                return;
+            }
+            const values = Object.fromEntries(new FormData(adminLogin).entries());
+            const submit = adminLogin.querySelector('button[type="submit"]');
+            submit.disabled = true;
+            document.getElementById("admin-login-status").textContent = "Signing in…";
+            const { data, error } = await supabaseClient.auth.signInWithPassword({ email: values.email, password: values.password });
+            submit.disabled = false;
+            if (error) {
+                document.getElementById("admin-login-status").textContent = "Sign-in failed. Check your email and password.";
+                return;
+            }
+            if (data.user.app_metadata?.role !== "cafe_admin") {
+                await supabaseClient.auth.signOut();
+                document.getElementById("admin-login-status").textContent = "This account does not have cafe admin access.";
+                return;
+            }
+            document.getElementById("admin-login-status").textContent = "";
+            await setAdminSession(data.session);
+        });
+        document.getElementById("admin-signout").addEventListener("click", async () => {
+            const { error } = await supabaseClient.auth.signOut();
+            if (error) {
+                console.error("Admin sign-out failed.", error);
+                setBackendStatus("Could not sign out. Close this browser after securing the session.", "error");
+                return;
+            }
+            currentAdmin = null;
+            adminWorkspace.hidden = true;
+            adminLogin.hidden = false;
+            renderMenu();
+            document.getElementById("admin-login-status").textContent = "Signed out.";
+        });
+        offerForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            if (!currentAdmin) return;
+            const values = Object.fromEntries(new FormData(offerForm).entries());
+            const submit = offerForm.querySelector('button[type="submit"]');
+            submit.disabled = true;
+            const { error } = await supabaseClient.from("offers").upsert({
+                id: "royal-combo",
+                badge: values.badge.trim(),
+                title: values.title.trim(),
+                description: values.description.trim(),
+                special_price: values.special_price.trim(),
+                regular_price: values.regular_price.trim(),
+                terms: values.terms.trim(),
+                image_url: currentOffer.image_url || defaultOffer.image_url,
+                active: offerForm.elements.active.checked,
+                expires_at: values.expires_at ? new Date(values.expires_at).toISOString() : null,
+                updated_at: new Date().toISOString()
+            });
+            submit.disabled = false;
+            if (error) {
+                console.error("Offer could not be published.", error);
+                document.getElementById("offer-status").textContent = "Offer could not be saved. Check the Supabase schema and try again.";
+                return;
+            }
+            await loadLiveOffer();
+            document.getElementById("offer-status").textContent = "Offer updated for all visitors.";
+        });
+        menuItemForm.addEventListener("change", (event) => {
+            if (event.target.name === "category" && !menuItemForm.elements.id.value) {
+                menuItemForm.elements.label.value = categoryLabels[event.target.value];
+            }
+        });
+        menuItemForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            if (!currentAdmin) return;
+            const values = Object.fromEntries(new FormData(menuItemForm).entries());
+            const slug = values.name.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || `menu-item-${Date.now()}`;
+            const item = {
+                id: values.id || `${slug}-${Date.now().toString(36)}`,
+                name: values.name.trim(),
+                category: values.category,
+                label: values.label.trim(),
+                description: values.description.trim(),
+                image_url: values.image_url.trim(),
+                alt_text: values.alt_text.trim(),
+                price: values.price.trim(),
+                active: menuItemForm.elements.active.checked,
+                sort_order: Number(values.sort_order),
+                updated_at: new Date().toISOString()
+            };
+            const submit = menuItemForm.querySelector('button[type="submit"]');
+            submit.disabled = true;
+            const { error } = await supabaseClient.from("menu_items").upsert(item);
+            submit.disabled = false;
+            if (error) {
+                console.error("Menu item could not be saved.", error);
+                document.getElementById("menu-status").textContent = "Menu item could not be saved. Check its image URL and Supabase permissions.";
+                return;
+            }
+            menuItemForm.reset();
+            menuItemForm.elements.sort_order.value = "100";
+            menuItemForm.elements.label.value = categoryLabels.chinese;
+            menuItemForm.elements.active.checked = true;
+            await loadLiveMenu();
+            document.getElementById("menu-status").textContent = "Menu item published.";
+        });
+        document.getElementById("menu-item-cancel").addEventListener("click", () => {
+            menuItemForm.reset();
+            menuItemForm.elements.sort_order.value = "100";
+            menuItemForm.elements.label.value = categoryLabels.chinese;
+            menuItemForm.elements.active.checked = true;
+            document.getElementById("menu-status").textContent = "";
+        });
+        settingsForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            if (!currentAdmin) return;
+            const values = Object.fromEntries(new FormData(settingsForm).entries());
+            if (values.phone && !/^[+0-9(). -]{7,30}$/.test(values.phone.trim())) {
+                document.getElementById("settings-status").textContent = "Enter a valid phone number using digits and optional spaces or punctuation.";
+                return;
+            }
+            if (!/^[0-9]{0,20}$/.test(values.whatsapp_number.trim())) {
+                document.getElementById("settings-status").textContent = "WhatsApp number must contain digits only, including the country code.";
+                return;
+            }
+            const submit = settingsForm.querySelector('button[type="submit"]');
+            submit.disabled = true;
+            const { error } = await supabaseClient.from("cafe_settings").upsert({
+                id: "main",
+                address: values.address.trim(),
+                opening_hours: values.opening_hours.trim(),
+                phone: values.phone.trim(),
+                whatsapp_number: values.whatsapp_number.trim(),
+                instagram_url: values.instagram_url.trim(),
+                updated_at: new Date().toISOString()
+            });
+            submit.disabled = false;
+            if (error) {
+                console.error("Cafe details could not be saved.", error);
+                document.getElementById("settings-status").textContent = "Cafe details could not be saved. Check the phone or Instagram URL format.";
+                return;
+            }
+            await loadLiveSettings();
+            document.getElementById("settings-status").textContent = "Cafe details updated for all visitors.";
+        });
+
+        async function initializeLiveServices() {
+            applyCafeSettings(defaultSettings);
+            try {
+                if (location.protocol === "file:") throw new Error("Open this site through Vercel or a local web server to enable live services.");
+                const response = await fetch("/api/config", { cache: "no-store" });
+                if (!response.ok) throw new Error(response.status === 503 ? "Supabase settings are not configured on the host yet." : "The live services configuration could not be loaded.");
+                const config = await response.json();
+                if (!window.supabase) {
+                    await new Promise((resolve, reject) => {
+                        const script = document.createElement("script");
+                        script.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+                        script.onload = resolve;
+                        script.onerror = () => reject(new Error("The Supabase client library did not load. Check the network connection."));
+                        document.head.appendChild(script);
+                    });
+                }
+                if (!window.supabase?.createClient) throw new Error("The Supabase client library did not load. Check the network connection.");
+                supabaseClient = window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey);
+                const { data: sessionData, error: sessionError } = await supabaseClient.auth.getSession();
+                if (sessionError) throw sessionError;
+                supabaseClient.auth.onAuthStateChange((_event, session) => {
+                    window.setTimeout(() => setAdminSession(session), 0);
+                });
+                setBackendStatus("Live menu and offers connected.", "connected");
+                await Promise.all([loadLiveMenu(), loadLiveOffer(), loadLiveSettings()]);
+                await setAdminSession(sessionData.session);
+                realtimeChannel = supabaseClient.channel("public-cafe-updates")
+                    .on("postgres_changes", { event: "*", schema: "public", table: "menu_items" }, () => loadLiveMenu())
+                    .on("postgres_changes", { event: "*", schema: "public", table: "offers" }, () => loadLiveOffer())
+                    .on("postgres_changes", { event: "*", schema: "public", table: "cafe_settings" }, () => loadLiveSettings())
+                    .on("postgres_changes", { event: "INSERT", schema: "public", table: "contact_requests" }, () => {
+                        if (currentAdmin) loadInbox();
+                    })
+                    .subscribe((state) => {
+                        if (state === "CHANNEL_ERROR" || state === "TIMED_OUT") {
+                            setBackendStatus("Live data loads, but automatic updates are unavailable. Refresh to see changes.", "error");
+                        }
+                    });
+            } catch (error) {
+                console.warn("Live services are not available.", error);
+                setBackendStatus(`${error.message} The sample menu remains available.`, "error");
+            }
+        }
+        initializeLiveServices();
+
+        const menuToggle = document.getElementById("menu-toggle");
+        const mobileLinks = document.getElementById("mobile-links");
+        menuToggle.addEventListener("click", () => {
+            const isOpen = mobileLinks.classList.toggle("open");
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
+            menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+        });
+        mobileLinks.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+            mobileLinks.classList.remove("open");
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute("aria-label", "Open navigation menu");
+        }));
+        const navbar = document.getElementById("navbar");
+        const updateNav = () => navbar.classList.toggle("scrolled", window.scrollY > 20);
+        window.addEventListener("scroll", updateNav, { passive: true });
+        updateNav();
+        document.getElementById("copyright-year").textContent = new Date().getFullYear();
+
+        const card = document.getElementById("royal-card");
+        if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+            card.addEventListener("pointermove", (event) => {
+                const rect = card.getBoundingClientRect();
+                const x = (event.clientX - rect.left) / rect.width - .5;
+                const y = (event.clientY - rect.top) / rect.height - .5;
+                card.style.transform = `rotateX(${y * -9}deg) rotateY(${x * 11}deg)`;
+            });
+            card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+            window.addEventListener("pointermove", (event) => {
+                document.body.style.setProperty("--pointer-x", `${event.clientX}px`);
+                document.body.style.setProperty("--pointer-y", `${event.clientY}px`);
+            }, { passive: true });
+        }
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) { entry.target.classList.add("visible"); observer.unobserve(entry.target); }
+            });
+        }, { threshold: .12 });
+        document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+
+        window.addEventListener("load", () => {
+            window.setTimeout(() => document.getElementById("loader").classList.add("done"), 250);
+        });
+        window.setTimeout(() => document.getElementById("loader").classList.add("done"), 3000);
+    </script>
+</body>
+</html>
