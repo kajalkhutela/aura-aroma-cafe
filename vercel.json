@@ -1,4 +1,7 @@
 {
+  "rewrites": [
+    { "source": "/", "destination": "/aura-aroma-cafe-premium-website.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
